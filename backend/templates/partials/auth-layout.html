@@ -1,0 +1,35 @@
+<aside class="auth-layout-panel" aria-label="اطلاعات ورود">
+  <div class="auth-layout-panel__glow auth-layout-panel__glow--one" aria-hidden="true"></div>
+  <div class="auth-layout-panel__glow auth-layout-panel__glow--two" aria-hidden="true"></div>
+  <div class="auth-layout-panel__content">
+    <p class="auth-layout-panel__eyebrow">{{ eyebrow|default:"ورود سریع و امن" }}</p>
+    <h2 class="auth-layout-panel__title">{{ title|default:"به حساب کاربری خود وارد شوید" }}</h2>
+    <p class="auth-layout-panel__description">
+      {{ description|default:"با کد یک‌بار مصرف وارد شوید. بدون رمز ثابت، با روندی ساده و سریع برای موبایل و دسکتاپ." }}
+    </p>
+
+    <div class="auth-layout-panel__features" role="list" aria-label="ویژگی‌های ورود">
+      <article class="auth-feature-card" role="listitem">
+        <span class="auth-feature-card__icon" aria-hidden="true">1</span>
+        <div>
+          <strong>بدون رمز عبور</strong>
+          <p>ورود فقط با شماره موبایل و کد تایید انجام می‌شود.</p>
+        </div>
+      </article>
+      <article class="auth-feature-card" role="listitem">
+        <span class="auth-feature-card__icon" aria-hidden="true">2</span>
+        <div>
+          <strong>کد یک‌بار مصرف</strong>
+          <p>کد تایید روی همان backend فعلی تولید و در ترمینال چاپ می‌شود.</p>
+        </div>
+      </article>
+      <article class="auth-feature-card" role="listitem">
+        <span class="auth-feature-card__icon" aria-hidden="true">3</span>
+        <div>
+          <strong>سازگار با موبایل</strong>
+          <p>ورود، تایپ و چسباندن کد روی صفحه‌های کوچک هم روان است.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</aside>

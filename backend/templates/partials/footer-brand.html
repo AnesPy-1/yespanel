@@ -1,0 +1,25 @@
+{% load static %}
+<div class="site-footer__brand">
+  <a class="brand brand--footer" href="{% url 'web:home' %}" aria-label="{{ site_settings.site_name|default:'Yespanel' }}">
+    <span class="brand__mark">
+      {% if site_settings.logo %}
+        <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="lazy" decoding="async">
+      {% else %}
+        <img src="{% static 'icons/logo-mark.svg' %}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="lazy" decoding="async">
+      {% endif %}
+    </span>
+    <span class="brand__text">
+      <strong>{{ site_settings.site_name|default:'Yespanel' }}</strong>
+      {% if site_settings.footer_text %}<small>{{ site_settings.footer_text }}</small>{% endif %}
+    </span>
+  </a>
+
+  <p class="site-footer__description">
+    {{ site_settings.footer_description|default:site_settings.site_tagline|default:'مرجع خرید اشتراک‌های دیجیتال با تحویل فوری، پرداخت امن و پشتیبانی واقعی.' }}
+  </p>
+
+  <div class="site-footer__trust">
+    <span class="site-footer__trust-icon" aria-hidden="true">✓</span>
+    <p>{{ site_settings.footer_text|default:'پردازش امن، تحویل سریع و همراهی واقعی در تمام مراحل سفارش.' }}</p>
+  </div>
+</div>

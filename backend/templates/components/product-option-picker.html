@@ -1,0 +1,44 @@
+{% load web_extras %}
+<div class="product-option-picker" data-option-picker>
+  <div class="product-option-picker__head">
+    <label class="product-option-picker__label">انتخاب گزینه</label>
+    <span class="product-option-picker__hint">هر گزینه قیمت مستقل دارد</span>
+  </div>
+
+  <div class="product-option-picker__control">
+    <button
+      type="button"
+      class="product-option-picker__trigger"
+      data-option-trigger
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-controls="product-option-list"
+    >
+      <span data-option-trigger-label>{{ selected_option.label|default:"انتخاب گزینه" }}</span>
+      <span class="product-option-picker__chevron" aria-hidden="true">⌄</span>
+    </button>
+
+    <div class="product-option-picker__menu" id="product-option-list" role="listbox" aria-label="گزینه‌های محصول" data-option-menu hidden>
+      {% for option in options %}
+        <button
+          type="button"
+          class="product-option-picker__option{% if selected_option and option.id == selected_option.id %} is-selected{% endif %}"
+          role="option"
+          aria-selected="{% if selected_option and option.id == selected_option.id %}true{% else %}false{% endif %}"
+          data-option-item
+          data-option-id="{{ option.id }}"
+          data-option-label="{{ option.label }}"
+          data-option-base-price="{{ option.base_price }}"
+          data-option-final-price="{{ option.final_price|default:option.base_price }}"
+        >
+          <span class="product-option-picker__option-label">{{ option.label }}</span>
+          <span class="product-option-picker__option-price">{{ option.payable_price|toman }} تومان</span>
+        </button>
+      {% empty %}
+        <span class="product-option-picker__empty">گزینه فعالی برای این محصول ثبت نشده است.</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <input type="hidden" name="product_option_id" value="{{ selected_option.id|default:'' }}" data-option-input>
+</div>

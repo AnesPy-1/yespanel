@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}تایید کد | {{ site_settings.site_name|default:'Yespanel' }}{% endblock %}
+{% block meta_description %}تایید کد پیامک شده برای ورود به {{ site_settings.site_name|default:'Yespanel' }}{% endblock %}
+{% block body_class %}auth-page-shell{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+{% block extra_body %}
+  <script src="{% static 'js/auth.js' %}" defer></script>
+{% endblock %}
+
+{% block body %}
+  <main id="main-content" class="auth-page">
+    <div class="container auth-page__shell">
+      <div class="auth-page__grid">
+        {% include "partials/auth-layout.html" with eyebrow="تایید ورود" title="کد ارسال‌شده را وارد کنید" description="کد ۶ رقمی برای شماره موبایل شما ارسال شد. اگر کد را دریافت نکرده‌اید، بعد از پایان شمارش می‌توانید دوباره درخواست بدهید." %}
+
+        <div class="auth-page__column">
+          {% include "partials/auth-card.html" with badge_text="Verify" title="تایید شماره موبایل" description="کد ۶ رقمی ارسال‌شده را برای ادامه وارد کنید." body_template="partials/auth-otp-body.html" %}
+          {% include "partials/auth-footer.html" with note="کد تایید به‌صورت موقت معتبر است و بعد از چند دقیقه منقضی می‌شود." %}
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

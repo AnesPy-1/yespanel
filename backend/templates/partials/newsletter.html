@@ -1,0 +1,16 @@
+<section class="section" id="newsletter">
+  <div class="container">
+    <div class="newsletter">
+      <div class="newsletter__copy">
+        <h2>از تخفیف‌ها و جدیدترین‌ها باخبر شوید</h2>
+        <p>ایمیل خود را وارد کنید تا خبرنامه فروش و پیشنهادهای جدید را از دست ندهید.</p>
+      </div>
+      <form class="newsletter__form" method="post" action="#">
+        {% csrf_token %}
+        <label class="sr-only" for="newsletter-email">ایمیل</label>
+        <input id="newsletter-email" name="email" type="email" placeholder="ایمیل خود را وارد کنید...">
+        <button class="button button--primary" type="submit">ثبت نام</button>
+      </form>
+    </div>
+  </div>
+</section>

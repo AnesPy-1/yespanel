@@ -1,0 +1,45 @@
+{% load web_extras %}
+<section class="product-detail__tabs" data-product-tabs>
+  <div class="product-detail__tablist" role="tablist" aria-label="جزئیات محصول">
+    <button type="button" class="product-detail__tab is-active" data-tab-button="description" role="tab" aria-selected="true" aria-controls="product-tab-description" id="product-tab-button-description">توضیحات</button>
+    <button type="button" class="product-detail__tab" data-tab-button="specifications" role="tab" aria-selected="false" aria-controls="product-tab-specifications" id="product-tab-button-specifications">مشخصات</button>
+    <button type="button" class="product-detail__tab" data-tab-button="faq" role="tab" aria-selected="false" aria-controls="product-tab-faq" id="product-tab-button-faq">سوالات متداول</button>
+  </div>
+
+  <div class="product-detail__panels">
+    <article class="product-detail__panel is-active" data-tab-panel="description" role="tabpanel" id="product-tab-description" aria-labelledby="product-tab-button-description">
+      <div class="product-detail__rich-text">
+        {% if product.description %}
+          {{ product.description|safe }}
+        {% elif product.short_description %}
+          <p>{{ product.short_description }}</p>
+        {% else %}
+          <p>توضیحات این محصول هنوز ثبت نشده است.</p>
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="product-detail__panel" data-tab-panel="specifications" role="tabpanel" id="product-tab-specifications" aria-labelledby="product-tab-button-specifications" hidden>
+      <div class="product-detail__specs">
+        {% for item in specifications %}
+          <div class="product-detail__spec-row">
+            <span>{{ item.label }}</span>
+            <strong>{{ item.value }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="product-detail__panel" data-tab-panel="faq" role="tabpanel" id="product-tab-faq" aria-labelledby="product-tab-button-faq" hidden>
+      <div class="product-detail__faq" data-accordion>
+        {% for faq in faqs %}
+          {% include "components/faq-item.html" with faq=faq %}
+        {% empty %}
+          <div class="empty-state">
+            <p>فعلا سوال متداولی برای این محصول ثبت نشده است.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+</section>

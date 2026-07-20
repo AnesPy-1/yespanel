@@ -1,0 +1,10 @@
+<footer class="auth-footer">
+  <p class="auth-footer__note">
+    {{ note|default:"با ورود به حساب، با قوانین استفاده و سیاست‌های سایت موافقت می‌کنید." }}
+  </p>
+  <div class="auth-footer__links">
+    <a href="{{ terms_link|default:'/' }}">شرایط و قوانین</a>
+    <a href="{{ support_link|default:'/' }}" target="_blank" rel="noopener">پشتیبانی</a>
+    <a href="{% url 'web:home' %}">بازگشت به خانه</a>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+<section class="product-detail__related section">
+  <div class="product-detail__section-head">
+    {% include "components/section-heading.html" with title="محصولات مرتبط" description="محصولات هم‌دسته یا هم‌برند که برای خرید بعدی مناسب‌اند." %}
+  </div>
+  <div class="product-grid">
+    {% for product in related_products %}
+      {% include "components/product-card.html" with product=product %}
+    {% empty %}
+      <div class="empty-state">
+        <p>محصول مرتبطی برای نمایش وجود ندارد.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>

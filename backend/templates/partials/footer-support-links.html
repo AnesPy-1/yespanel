@@ -1,0 +1,11 @@
+<div class="site-footer__column">
+  <h3>خدمات مشتریان</h3>
+  {% if site_settings.support_bot_url %}
+    <a href="{{ site_settings.support_bot_url }}" target="_blank" rel="noopener">پشتیبانی</a>
+  {% else %}
+    <a href="{% url 'web:home' %}#footer">پشتیبانی</a>
+  {% endif %}
+  <a href="{% url 'web:home' %}#featured-products">پیگیری سفارش</a>
+  <a href="{% url 'web:home' %}#footer">قوانین</a>
+  <a href="{% url 'web:home' %}#faq">سوالات متداول</a>
+</div>

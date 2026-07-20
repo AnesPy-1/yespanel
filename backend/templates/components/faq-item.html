@@ -1,0 +1,11 @@
+{% if faq %}
+  <details class="faq-item" {% if forloop.first %}open{% endif %}>
+    <summary class="faq-item__summary">{{ faq.question }}</summary>
+    <div class="faq-item__body">{{ faq.answer }}</div>
+  </details>
+{% else %}
+  <details class="faq-item" {% if forloop.first %}open{% endif %}>
+    <summary class="faq-item__summary">{{ question }}</summary>
+    <div class="faq-item__body">{{ answer }}</div>
+  </details>
+{% endif %}

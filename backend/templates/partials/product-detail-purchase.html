@@ -1,0 +1,90 @@
+{% load web_extras %}
+<aside class="product-detail__purchase" aria-label="کارت خرید">
+  <div class="product-detail-card">
+    <div class="product-detail-card__header">
+      <div>
+        <p class="product-detail-card__eyebrow">خرید {{ product.title }}</p>
+        <h2 class="product-detail-card__title">کارت خرید</h2>
+      </div>
+      {% if product.badge_text %}<span class="product-detail-card__badge">{{ product.badge_text }}</span>{% endif %}
+    </div>
+
+    <form class="product-detail-card__form" action="{{ buy_url }}" method="get" target="{{ buy_target }}" data-product-form>
+      <input type="hidden" name="next" value="{{ canonical_url }}">
+      <input type="hidden" name="product_slug" value="{{ product.slug }}">
+      <input type="hidden" name="quantity" value="1" data-quantity-input>
+
+      <div class="product-detail-card__pricing">
+        <div class="product-detail-card__price-line">
+          <span>قیمت فعلی</span>
+          <strong data-current-unit-price>{{ current_price|toman }} تومان</strong>
+        </div>
+        <div class="product-detail-card__price-line product-detail-card__price-line--muted">
+          <span>قیمت قبلی</span>
+          <del data-old-unit-price>{{ old_price|toman }} تومان</del>
+        </div>
+        <div class="product-detail-card__price-line">
+          <span>تخفیف</span>
+          <strong class="product-detail-card__discount" data-discount-percentage>{{ discount_percent|fa_digits }}%</strong>
+        </div>
+        <div class="product-detail-card__price-line">
+          <span>صرفه‌جویی</span>
+          <strong data-savings-total>{{ savings|toman }} تومان</strong>
+        </div>
+        <div class="product-detail-card__price-total">
+          <span>مبلغ نهایی</span>
+          <strong data-final-total-price>{{ current_price|toman }} تومان</strong>
+        </div>
+      </div>
+
+      <div class="product-detail-card__selected">
+        <span>گزینه انتخاب‌شده</span>
+        <strong data-selected-option>{{ selected_option.label|default:"انتخاب گزینه" }}</strong>
+      </div>
+
+      {% include "components/product-option-picker.html" %}
+
+      <div class="product-detail-card__quantity">
+        <div class="product-detail-card__quantity-head">
+          <span>تعداد</span>
+          <span>اگر چند خرید دارید، این مقدار را تنظیم کنید</span>
+        </div>
+        <div class="product-detail-card__stepper" data-quantity-stepper>
+          <button type="button" class="product-detail-card__stepper-btn" data-quantity-decrease aria-label="کاهش تعداد">−</button>
+          <input type="text" value="1" readonly inputmode="numeric" aria-label="تعداد" data-quantity-display>
+          <button type="button" class="product-detail-card__stepper-btn" data-quantity-increase aria-label="افزایش تعداد">+</button>
+        </div>
+      </div>
+
+      <button type="submit" class="button button--primary button--block product-detail-card__buy" data-buy-button data-buy-button-label="ادامه خرید">
+        ادامه خرید {{ selected_option.label|default:"محصول" }}
+      </button>
+    </form>
+
+    <div class="product-detail-card__extras">
+      <div class="product-detail-card__extra">
+        <span aria-hidden="true">↗</span>
+        <button type="button" class="product-detail-card__extra-action" data-share-button>اشتراک‌گذاری</button>
+      </div>
+      <div class="product-detail-card__extra">
+        <span aria-hidden="true">♡</span>
+        <button type="button" class="product-detail-card__extra-action" data-wishlist-button>افزودن به علاقه‌مندی</button>
+      </div>
+    </div>
+
+    <div class="product-detail-card__notes">
+      <div class="product-detail-card__note">
+        <strong>تحویل</strong>
+        <span>{{ delivery_text }}</span>
+      </div>
+      <div class="product-detail-card__note">
+        <strong>پشتیبانی</strong>
+        <span>{{ site_settings.working_hours|default:"تمام روزهای کاری" }}</span>
+      </div>
+      <div class="product-detail-card__note">
+        <strong>گارانتی</strong>
+        <span>{{ guarantee_text }}</span>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+{% load static web_extras %}
+<article class="product-card">
+  <div class="product-card__media">
+    {% if product.cover_image %}
+      <img src="{{ product.cover_image.url }}" alt="{{ product.title }}" loading="lazy" decoding="async">
+    {% else %}
+      <img src="{% static 'images/product-placeholder.svg' %}" alt="{{ product.title }}" loading="lazy" decoding="async">
+    {% endif %}
+    {% if product.badge_text %}<span class="product-card__badge">{{ product.badge_text }}</span>{% endif %}
+    {% if product.discount_percent %}<span class="product-card__discount">-{{ product.discount_percent|fa_digits }}%</span>{% endif %}
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__meta">{{ product.category.title }}{% if product.brand_name %} · {{ product.brand_name }}{% endif %}</p>
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <p class="product-card__description">{{ product.short_description|default:product.description }}</p>
+    <div class="product-card__rating">
+      {% render_stars product.rating %}
+      <span>{{ product.rating|floatformat:1|fa_digits }}</span>
+      <span>{{ product.sales_count|fa_digits }} فروش</span>
+    </div>
+    <div class="product-card__price">
+      <strong>{{ product.price|toman }} تومان</strong>
+      <span class="product-card__stock">{{ product.get_stock_status_display }}</span>
+    </div>
+    <div class="product-card__actions">
+      <a class="button button--primary button--block" href="#">خرید محصول</a>
+    </div>
+  </div>
+</article>

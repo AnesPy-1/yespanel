@@ -1,0 +1,13 @@
+<section class="section" id="faq">
+  <div class="container">
+    {% include "components/section-heading.html" with section_key="faq" eyebrow="سوالات متداول" title="پرسش‌های رایج" description="پاسخ سریع به سوالات متداول قبل از خرید." action_href="#" action_text="همه سوال‌ها" %}
+    <div class="faq-list" data-accordion>
+      {% for faq in faqs %}
+        {% include "components/faq-item.html" with faq=faq %}
+      {% empty %}
+        {% include "components/faq-item.html" with question="چقدر طول می‌کشد سفارش تحویل شود؟" answer="اکثر سفارش‌ها به صورت آنی یا در چند دقیقه پردازش می‌شوند." %}
+        {% include "components/faq-item.html" with question="روش پرداخت چگونه است؟" answer="پرداخت از طریق درگاه امن و با تایید خودکار انجام می‌شود." %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

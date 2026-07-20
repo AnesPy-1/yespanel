@@ -1,0 +1,20 @@
+<section class="section">
+  <div class="container">
+    <div class="trust-grid">
+      {% for feature in trust_features %}
+        <article class="trust-card">
+          <span class="trust-card__icon" aria-hidden="true">{{ feature.icon|default:"✓" }}</span>
+          <div>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <article class="trust-card"><span class="trust-card__icon">⚡</span><div><h3>تحویل آنی</h3><p>سریع و بدون معطلی</p></div></article>
+        <article class="trust-card"><span class="trust-card__icon">↺</span><div><h3>ضمانت بازگشت</h3><p>تا ۷ روز بازگشت وجه</p></div></article>
+        <article class="trust-card"><span class="trust-card__icon">◉</span><div><h3>پشتیبانی ۲۴ ساعته</h3><p>همیشه در کنار شما هستیم</p></div></article>
+        <article class="trust-card"><span class="trust-card__icon">⎙</span><div><h3>پرداخت امن</h3><p>با درگاه‌های بانکی مطمئن</p></div></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

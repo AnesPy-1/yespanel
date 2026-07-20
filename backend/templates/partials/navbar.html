@@ -1,0 +1,74 @@
+{% with current_path=request.path %}
+<nav class="site-nav" id="site-navigation" aria-label="ناوبری اصلی" data-nav>
+  <div class="site-nav__desktop">
+    <a href="{% url 'web:home' %}" class="site-nav__link{% if current_path == '/' %} is-active{% endif %}">خانه</a>
+
+    <details class="site-nav__menu">
+      <summary class="site-nav__link site-nav__summary">
+        خدمات
+        <span class="site-nav__summary-caret" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="site-nav__panel" role="group" aria-label="دسته‌بندی خدمات">
+        <a class="site-nav__panel-link" href="{% url 'web:home' %}#categories">مشاهده همه خدمات</a>
+        <div class="site-nav__category-grid">
+          {% for category in categories %}
+            <a class="site-nav__category-pill" href="{% url 'web:home' %}#categories">{{ category.title }}</a>
+          {% empty %}
+            <span class="site-nav__empty">دسته‌بندی فعالی ثبت نشده است.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
+
+    <a href="{% url 'web:home' %}#featured-products" class="site-nav__link">سفارش‌ها</a>
+    <a href="{% url 'web:home' %}#faq" class="site-nav__link">وبلاگ</a>
+    <a href="{% url 'web:home' %}#newsletter" class="site-nav__link">پشتیبانی</a>
+    <a href="{% url 'web:home' %}#footer" class="site-nav__link">تماس با ما</a>
+  </div>
+
+  <div class="site-nav__drawer" data-nav-drawer aria-hidden="true">
+    <div class="site-nav__drawer-backdrop" data-nav-backdrop></div>
+    <div class="site-nav__drawer-panel" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+      <div class="site-nav__drawer-top">
+        <span class="site-nav__drawer-title">منوی اصلی</span>
+        <button class="site-nav__drawer-close" type="button" data-nav-close aria-label="بستن منو">✕</button>
+      </div>
+
+      <form class="search-bar site-nav__drawer-search" action="{% url 'web:home' %}" method="get" role="search">
+        <label class="sr-only" for="mobile-site-search">جستجو در محصولات</label>
+        <span class="search-bar__icon" aria-hidden="true">⌕</span>
+        <input id="mobile-site-search" name="q" type="search" placeholder="جستجوی اشتراک، سرویس یا برند..." autocomplete="off">
+        <button type="submit" class="search-bar__button">جستجو</button>
+      </form>
+
+      <div class="site-nav__drawer-links">
+        <a href="{% url 'web:home' %}" class="site-nav__drawer-link{% if current_path == '/' %} is-active{% endif %}">خانه</a>
+        <a href="{% url 'web:home' %}#categories" class="site-nav__drawer-link">خدمات</a>
+        <a href="{% url 'web:home' %}#featured-products" class="site-nav__drawer-link">سفارش‌ها</a>
+        <a href="{% url 'web:home' %}#faq" class="site-nav__drawer-link">وبلاگ</a>
+        <a href="{% url 'web:home' %}#newsletter" class="site-nav__drawer-link">پشتیبانی</a>
+        <a href="{% url 'web:home' %}#footer" class="site-nav__drawer-link">تماس با ما</a>
+      </div>
+
+      <div class="site-nav__drawer-categories">
+        <div class="site-nav__drawer-section-head">
+          <h3>دسته‌بندی‌ها</h3>
+          <span>دسترسی سریع به محصولات</span>
+        </div>
+        <div class="site-nav__drawer-category-grid">
+          {% for category in categories %}
+            <a class="site-nav__drawer-category" href="{% url 'web:home' %}#categories">{{ category.title }}</a>
+          {% empty %}
+            <span class="site-nav__empty">فعلا دسته‌بندی فعالی وجود ندارد.</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="site-nav__drawer-actions">
+        <a href="{% url 'web:login' %}" class="button button--ghost site-nav__drawer-button">ورود / ثبت‌نام</a>
+        <a href="{% url 'web:home' %}#featured-products" class="button button--primary site-nav__drawer-button">رفتن به محصولات</a>
+      </div>
+    </div>
+  </div>
+</nav>
+{% endwith %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static web_extras %}
+
+{% block body %}
+  <div class="site-shell">
+    {% include "partials/announcement.html" %}
+    {% include "partials/header.html" %}
+    <main id="main-content" class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+  </div>
+  {% include "components/toast.html" %}
+{% endblock %}

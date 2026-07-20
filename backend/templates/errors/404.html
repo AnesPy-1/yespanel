@@ -1,0 +1,11 @@
+{% extends "layouts/site.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container empty-state empty-state--hero">
+      <h1>صفحه پیدا نشد</h1>
+      <p>آدرس مورد نظر وجود ندارد یا حذف شده است.</p>
+      <a class="button button--primary" href="{% url 'web:home' %}">بازگشت به خانه</a>
+    </div>
+  </section>
+{% endblock %}

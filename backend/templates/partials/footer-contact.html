@@ -1,0 +1,15 @@
+<div class="site-footer__column">
+  <h3>تماس با ما</h3>
+  {% if site_settings.email %}
+    <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>
+  {% endif %}
+  {% if site_settings.phone %}
+    <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a>
+  {% endif %}
+  {% if site_settings.address %}
+    <span>{{ site_settings.address }}</span>
+  {% endif %}
+  {% if site_settings.working_hours %}
+    <span>{{ site_settings.working_hours }}</span>
+  {% endif %}
+</div>

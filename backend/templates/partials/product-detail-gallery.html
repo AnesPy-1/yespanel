@@ -1,0 +1,65 @@
+{% load static web_extras %}
+<div class="product-detail__gallery">
+  <div class="product-detail__gallery-shell">
+    <div class="product-detail__image-frame">
+      {% if gallery_images %}
+        <img
+          src="{{ gallery_images.0.url }}"
+          alt="{{ product.title }}"
+          loading="eager"
+          decoding="async"
+          data-gallery-main
+        >
+      {% else %}
+        <img
+          src="{% static 'images/product-placeholder.svg' %}"
+          alt="{{ product.title }}"
+          loading="eager"
+          decoding="async"
+          data-gallery-main
+        >
+      {% endif %}
+    </div>
+
+    <div class="product-detail__thumbs" aria-label="گالری محصول">
+      {% for image in gallery_images %}
+        <button
+          type="button"
+          class="product-detail__thumb{% if forloop.first %} is-active{% endif %}"
+          data-gallery-thumb
+          data-gallery-src="{{ image.url }}"
+          data-gallery-alt="{{ image.label }}"
+          aria-label="نمایش تصویر {{ forloop.counter|fa_digits }}"
+        >
+          <img src="{{ image.url }}" alt="{{ image.label }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        </button>
+      {% empty %}
+        <div class="product-detail__thumb product-detail__thumb--empty">بدون تصویر</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="product-detail__feature-strip">
+    <div class="product-detail__feature">
+      <span aria-hidden="true">⚡</span>
+      <div>
+        <strong>تحویل</strong>
+        <p>{{ delivery_text }}</p>
+      </div>
+    </div>
+    <div class="product-detail__feature">
+      <span aria-hidden="true">🛡</span>
+      <div>
+        <strong>گارانتی</strong>
+        <p>{{ guarantee_text }}</p>
+      </div>
+    </div>
+    <div class="product-detail__feature">
+      <span aria-hidden="true">✓</span>
+      <div>
+        <strong>موجودی</strong>
+        <p>{{ product.get_stock_status_display }}</p>
+      </div>
+    </div>
+  </div>
+</div>

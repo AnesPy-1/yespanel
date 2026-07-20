@@ -1,0 +1,16 @@
+<section class="section" id="categories">
+  <div class="container">
+    {% include "components/section-heading.html" with section_key="categories" eyebrow="دسته‌بندی‌ها" title="دسته‌بندی خدمات" description="دسترسی سریع به محبوب‌ترین سرویس‌ها و محصولات." action_href="#featured-products" action_text="مشاهده همه" %}
+    <div class="category-grid">
+      {% for category in categories %}
+        {% include "components/category-card.html" with category=category %}
+      {% empty %}
+        <article class="category-card">
+          <div class="category-card__icon">◎</div>
+          <h3>Telegram Premium</h3>
+          <p>سرویس پرمیوم تلگرام</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

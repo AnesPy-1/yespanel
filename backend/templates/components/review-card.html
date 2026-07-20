@@ -1,0 +1,37 @@
+{% if review %}
+<article class="review-card">
+  <div class="review-card__quote" aria-hidden="true">â€œ</div>
+  <p class="review-card__content">{{ review.content }}</p>
+  <div class="review-card__footer">
+    <div class="review-card__person">
+      <span class="review-card__avatar">
+        {% if review.avatar %}
+          <img src="{{ review.avatar.url }}" alt="{{ review.author_name }}" loading="lazy" decoding="async">
+        {% else %}
+          {{ review.author_name|slice:":1" }}
+        {% endif %}
+      </span>
+      <div>
+        <strong>{{ review.author_name }}</strong>
+        <span>{{ review.role }}</span>
+      </div>
+    </div>
+    <div class="review-card__rating">â˜…â˜…â˜…â˜…â˜…</div>
+  </div>
+</article>
+{% else %}
+<article class="review-card">
+  <div class="review-card__quote" aria-hidden="true">â€œ</div>
+  <p class="review-card__content">{{ content }}</p>
+  <div class="review-card__footer">
+    <div class="review-card__person">
+      <span class="review-card__avatar" aria-hidden="true">{{ author_name|slice:":1" }}</span>
+      <div>
+        <strong>{{ author_name }}</strong>
+        <span>{{ role }}</span>
+      </div>
+    </div>
+    <div class="review-card__rating">â˜…â˜…â˜…â˜…â˜…</div>
+  </div>
+</article>
+{% endif %}

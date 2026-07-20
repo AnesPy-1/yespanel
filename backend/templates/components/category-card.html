@@ -1,0 +1,13 @@
+<article class="category-card">
+  <div class="category-card__media" style="--category-color: {{ category.color|default:'#6d5efc' }};">
+    {% if category.png_icon %}
+      <img src="{{ category.png_icon.url }}" alt="{{ category.title }}" loading="lazy" decoding="async">
+    {% elif category.cover_image %}
+      <img src="{{ category.cover_image.url }}" alt="{{ category.title }}" loading="lazy" decoding="async">
+    {% else %}
+      <span class="category-card__fallback">{{ category.title|slice:":1" }}</span>
+    {% endif %}
+  </div>
+  <h3 class="category-card__title">{{ category.title }}</h3>
+  <p class="category-card__description">{{ category.short_description|default:category.description }}</p>
+</article>

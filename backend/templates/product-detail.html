@@ -1,0 +1,56 @@
+{% extends "layouts/site.html" %}
+{% load static web_extras %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block og_title %}{{ meta_title }}{% endblock %}
+{% block og_description %}{{ meta_description }}{% endblock %}
+{% block canonical %}{{ canonical_url }}{% endblock %}
+{% block body_class %}product-detail-page{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/product-detail.css' %}">
+  <script type="application/ld+json">{{ structured_data_json|safe }}</script>
+  {{ product_page_data|json_script:"product-detail-data" }}
+{% endblock %}
+
+{% block content %}
+  <section class="product-detail" data-product-page>
+    <div class="container product-detail__container">
+      {% include "components/breadcrumb.html" with items=breadcrumbs %}
+
+      <header class="product-detail__header">
+        <div class="product-detail__eyebrow">
+          <span class="product-detail__category">{{ product.category.title }}</span>
+          {% if product.brand_name %}<span class="product-detail__brand">{{ product.brand_name }}</span>{% endif %}
+          {% if product.badge_text %}<span class="product-detail__badge">{{ product.badge_text }}</span>{% endif %}
+        </div>
+        <h1 class="product-detail__title">{{ product.title }}</h1>
+        <div class="product-detail__meta">
+          <div class="product-detail__rating">
+            {% render_stars product.rating %}
+            <span>{{ product.rating|floatformat:1|fa_digits }}</span>
+          </div>
+          <span class="product-detail__dot" aria-hidden="true"></span>
+          <span>{{ product.sales_count|fa_digits }} فروش</span>
+          <span class="product-detail__dot" aria-hidden="true"></span>
+          <span>{{ product.get_stock_status_display }}</span>
+        </div>
+        <p class="product-detail__summary">{{ product.short_description|default:meta_description }}</p>
+      </header>
+
+      <div class="product-detail__layout">
+        {% include "partials/product-detail-gallery.html" %}
+        {% include "partials/product-detail-purchase.html" %}
+      </div>
+
+      {% include "partials/product-detail-tabs.html" %}
+      {% include "partials/product-detail-related.html" %}
+      {% include "partials/product-detail-recently-viewed.html" %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_body %}
+  <script src="{% static 'js/product-detail.js' %}" defer></script>
+{% endblock %}

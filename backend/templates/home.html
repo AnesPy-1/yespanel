@@ -1,0 +1,18 @@
+{% extends "layouts/site.html" %}
+{% load web_extras %}
+
+{% block title %}{{ site_settings.seo_title|default:site_settings.site_name|default:'Yespanel' }}{% endblock %}
+
+{% block content %}
+  {% include "partials/hero-slider.html" with hero_slides=hero_slides %}
+  {% include "partials/statistics.html" with site_statistics=site_statistics %}
+  {% include "partials/categories.html" with categories=categories %}
+  {% include "partials/trust-features.html" with trust_features=trust_features %}
+  {% include "partials/products-section.html" with section_key="popular_products" title="محصولات پرطرفدار" eyebrow="محصولات" products=popular_products %}
+  {% include "partials/offer-banner.html" with offers=offers %}
+  {% include "partials/products-section.html" with section_key="featured_products" title="محصولات ویژه" eyebrow="ویژه" products=featured_products %}
+  {% include "partials/faq.html" with faqs=faqs %}
+  {% include "partials/reviews.html" with reviews=reviews %}
+  {% include "partials/newsletter.html" %}
+  {% include "partials/social-media.html" %}
+{% endblock %}

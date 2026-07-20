@@ -1,0 +1,38 @@
+{% load static %}
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="brand site-header__brand" href="{% url 'web:home' %}" aria-label="{{ site_settings.site_name|default:'Yespanel' }}">
+      <span class="brand__mark">
+        {% if site_settings.logo %}
+          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="eager" decoding="async">
+        {% else %}
+          <img src="{% static 'icons/logo-mark.svg' %}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="eager" decoding="async">
+        {% endif %}
+      </span>
+      <span class="brand__text">
+        <strong>{{ site_settings.site_name|default:'Yespanel' }}</strong>
+        {% if site_settings.site_tagline %}<small>{{ site_settings.site_tagline }}</small>{% endif %}
+      </span>
+    </a>
+
+    {% include "partials/navbar.html" %}
+
+    <form class="search-bar site-header__search" action="{% url 'web:home' %}" method="get" role="search">
+      <label class="sr-only" for="site-search">جستجو در محصولات</label>
+      <span class="search-bar__icon" aria-hidden="true">⌕</span>
+      <input id="site-search" name="q" type="search" placeholder="جستجوی اشتراک، سرویس یا برند..." autocomplete="off">
+      <button type="submit" class="search-bar__button">جستجو</button>
+    </form>
+
+    <div class="header-actions">
+      <a class="header-actions__cart" href="{% url 'web:home' %}#featured-products" aria-label="سبد خرید">
+        <span class="header-actions__icon" aria-hidden="true">🛒</span>
+      </a>
+      <a class="button button--ghost header-actions__login" href="{% url 'web:login' %}">ورود / ثبت‌نام</a>
+      <button class="icon-button site-header__toggle" type="button" data-nav-toggle aria-controls="site-navigation" aria-expanded="false">
+        <span class="icon-button__bars" aria-hidden="true"></span>
+        <span class="sr-only">باز کردن منو</span>
+      </button>
+    </div>
+  </div>
+</header>

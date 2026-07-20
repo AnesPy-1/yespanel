@@ -1,0 +1,65 @@
+{% load static %}
+<section class="hero" aria-label="اسلایدر اصلی">
+  <div class="container">
+    <div class="hero__track" data-hero-slider>
+      {% for slide in hero_slides %}
+        <article class="hero__slide {% if forloop.first %}is-active{% endif %}" data-slide>
+          <div class="hero__copy">
+            {% if slide.badge_text %}<span class="hero__badge">{{ slide.badge_text }}</span>{% endif %}
+            <h1 class="hero__title">{{ slide.title }}</h1>
+            {% if slide.subtitle %}<p class="hero__subtitle">{{ slide.subtitle }}</p>{% endif %}
+            {% if slide.description %}<p class="hero__description">{{ slide.description }}</p>{% endif %}
+            <div class="hero__actions">
+              {% if slide.button_text and slide.button_url %}
+                <a class="button button--primary" href="{{ slide.button_url }}">{{ slide.button_text }}</a>
+              {% endif %}
+              {% if slide.secondary_button_text and slide.secondary_button_url %}
+                <a class="button button--secondary" href="{{ slide.secondary_button_url }}">{{ slide.secondary_button_text }}</a>
+              {% endif %}
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__visual-shell">
+              {% if slide.background_image %}
+                <img class="hero__background" src="{{ slide.background_image.url }}" alt="" aria-hidden="true" loading="eager" decoding="async">
+              {% else %}
+                <div class="hero__background hero__background--gradient" aria-hidden="true"></div>
+              {% endif %}
+              {% if slide.foreground_image %}
+                <img class="hero__foreground" src="{{ slide.foreground_image.url }}" alt="" loading="eager" decoding="async">
+              {% else %}
+                <img class="hero__foreground" src="{% static 'images/hero-telegram-cube.svg' %}" alt="" loading="eager" decoding="async">
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <article class="hero__slide is-active">
+          <div class="hero__copy">
+            <span class="hero__badge">خدمات دیجیتال</span>
+            <h1 class="hero__title">خدمات دیجیتال سریع، مطمئن و همیشه در دسترس</h1>
+            <p class="hero__subtitle">بیش از ۱۰٬۰۰۰ محصول دیجیتال با پشتیبانی واقعی و پرداخت امن.</p>
+            <p class="hero__description">محصولات محبوب، تحویل سریع، و تجربه خرید ساده در یک صفحه.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#featured-products">مشاهده محصولات</a>
+              <a class="button button--secondary" href="#categories">دسته‌بندی‌ها</a>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__visual-shell">
+              <div class="hero__background hero__background--gradient"></div>
+              <img class="hero__foreground" src="{% static 'images/hero-telegram-cube.svg' %}" alt="" loading="eager" decoding="async">
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="hero__controls" data-hero-dots>
+      {% for slide in hero_slides %}
+        <button class="hero__dot {% if forloop.first %}is-active{% endif %}" type="button" aria-label="نمایش اسلاید {{ forloop.counter }}" data-slide-dot="{{ forloop.counter0 }}"></button>
+      {% empty %}
+        <button class="hero__dot is-active" type="button" aria-label="نمایش اسلاید 1" data-slide-dot="0"></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>

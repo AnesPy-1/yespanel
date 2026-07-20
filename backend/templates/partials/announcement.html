@@ -1,0 +1,12 @@
+{% if announcement_bars %}
+  {% with announcement=announcement_bars.0 %}
+    <div class="announcement-bar">
+      <div class="container announcement-bar__inner">
+        <p class="announcement-bar__text">{{ announcement.text }}</p>
+        {% if announcement.link_text and announcement.link_url %}
+          <a class="announcement-bar__link" href="{{ announcement.link_url }}">{{ announcement.link_text }}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endwith %}
+{% endif %}

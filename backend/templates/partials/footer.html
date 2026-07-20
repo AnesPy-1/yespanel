@@ -1,0 +1,27 @@
+{% load web_extras %}
+<footer class="site-footer" id="footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__grid">
+      {% include "partials/footer-brand.html" %}
+      {% include "partials/footer-quick-links.html" %}
+      {% include "partials/footer-support-links.html" %}
+      {% include "partials/footer-contact.html" %}
+    </div>
+
+    {% include "partials/footer-categories.html" %}
+
+    <div class="site-footer__social-row">
+      <div class="site-footer__social-copy">
+        <h3>ما را دنبال کنید</h3>
+        <p>روابط اجتماعی و آخرین خبرهای Yespanel را اینجا ببینید.</p>
+      </div>
+      {% include "partials/footer-social-links.html" %}
+    </div>
+
+    <div class="site-footer__bottom">
+      {% now "Y" as current_year %}
+      <p>© {{ current_year|fa_digits }} {{ site_settings.site_name|default:'Yespanel' }} · تمامی حقوق محفوظ است</p>
+      <p>ساخته‌شده برای تجربه‌ای سریع، امن و پریمیوم</p>
+    </div>
+  </div>
+</footer>

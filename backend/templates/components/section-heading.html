@@ -1,0 +1,26 @@
+{% load web_extras %}
+{% if section_key %}
+  {% with section=home_sections|lookup:section_key %}
+    <div class="section-heading">
+      <div>
+        {% if section and section.subtitle %}<p class="section-heading__eyebrow">{{ section.subtitle }}</p>{% elif eyebrow %}<p class="section-heading__eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h2 class="section-heading__title">{{ section.title|default:title }}</h2>
+        {% if section and section.description %}<p class="section-heading__description">{{ section.description }}</p>{% elif description %}<p class="section-heading__description">{{ description }}</p>{% endif %}
+      </div>
+      {% if action_href and action_text %}
+        <a class="section-heading__action" href="{{ action_href }}">{{ action_text }}</a>
+      {% endif %}
+    </div>
+  {% endwith %}
+{% else %}
+  <div class="section-heading">
+    <div>
+      {% if eyebrow %}<p class="section-heading__eyebrow">{{ eyebrow }}</p>{% endif %}
+      <h2 class="section-heading__title">{{ title }}</h2>
+      {% if description %}<p class="section-heading__description">{{ description }}</p>{% endif %}
+    </div>
+    {% if action_href and action_text %}
+      <a class="section-heading__action" href="{{ action_href }}">{{ action_text }}</a>
+    {% endif %}
+  </div>
+{% endif %}

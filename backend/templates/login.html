@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود | {{ site_settings.site_name|default:'Yespanel' }}{% endblock %}
+{% block meta_description %}ورود با شماره موبایل و دریافت کد تایید برای {{ site_settings.site_name|default:'Yespanel' }}{% endblock %}
+{% block body_class %}auth-page-shell{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+{% block extra_body %}
+  <script src="{% static 'js/auth.js' %}" defer></script>
+{% endblock %}
+
+{% block body %}
+  <main id="main-content" class="auth-page">
+    <div class="container auth-page__shell">
+      <div class="auth-page__grid">
+        {% include "partials/auth-layout.html" with eyebrow="ورود و ثبت‌نام" title="ورود سریع با کد یک‌بار مصرف" description="شماره موبایل خود را وارد کنید تا کد تایید برای شما ارسال شود. همان backend فعلی و همان مسیر OTP، فقط یک رابط کاربری جدید و کامل." %}
+
+        <div class="auth-page__column">
+          {% include "partials/auth-card.html" with badge_text="OTP" title="خوش آمدید" description="شماره موبایل خود را وارد کنید تا کد تایید برای ورود ارسال شود." body_template="partials/auth-login-body.html" %}
+          {% include "partials/auth-footer.html" with note="با ورود به حساب، روی همین صفحه و با همان روند backend فعلی ادامه می‌دهید." %}
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container">
+    {% include "components/section-heading.html" with section_key="reviews" eyebrow="نظرات مشتریان" title="بازخورد کاربران" description="تجربه خرید واقعی مشتریان." action_href="#" action_text="مشاهده همه نظرات" %}
+    <div class="review-grid">
+      {% for review in reviews %}
+        {% include "components/review-card.html" with review=review %}
+      {% empty %}
+        {% include "components/review-card.html" with author_name="علی کریمی" role="خریدار" content="از کیفیت خدمات و پشتیبانی خیلی راضی هستم." rating=5 %}
+        {% include "components/review-card.html" with author_name="مریم حسینی" role="مشتری" content="سفارش سریع و بدون مشکل تحویل شد." rating=5 %}
+        {% include "components/review-card.html" with author_name="سینا محمدی" role="مشتری" content="رابط کاربری ساده و تجربه خرید خوب بود." rating=5 %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

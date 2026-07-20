@@ -1,0 +1,37 @@
+<form class="auth-form" data-auth-otp-form data-countdown-seconds="{{ countdown_seconds|default:60 }}" novalidate>
+  <input type="hidden" name="phone" value="{{ phone|default:'' }}" data-auth-phone-value>
+  <input type="hidden" name="flow" value="{{ flow|default:'login' }}">
+  <input type="hidden" name="code" value="" data-auth-code-value>
+
+  <div class="auth-otp-phone">
+    <div>
+      <p class="auth-otp-phone__label">شماره وارد شده</p>
+      <strong class="auth-otp-phone__value" data-auth-phone-display>{{ phone|default:'-' }}</strong>
+    </div>
+    <a class="auth-otp-phone__edit" href="{% url 'web:login' %}?phone={{ phone|urlencode }}">ویرایش شماره</a>
+  </div>
+
+  <div class="auth-field">
+    <label class="auth-field__label" for="otp-1">کد ۶ رقمی</label>
+    {% include "partials/otp-input.html" %}
+    <p class="auth-field__help">کد تایید برای شماره بالا ارسال شده است.</p>
+    <p class="auth-field__error" data-field-error="code" hidden></p>
+  </div>
+
+  <p class="auth-form__error" data-form-error hidden></p>
+  <p class="auth-form__success" data-success-state hidden></p>
+
+  <button class="button button--primary button--block auth-submit" type="submit" data-submit-button>
+    <span data-submit-label>تایید و ورود</span>
+    <span class="auth-submit__spinner" aria-hidden="true"></span>
+  </button>
+
+  <div class="auth-resend">
+    <span class="auth-resend__timer" data-countdown>
+      ارسال دوباره تا <strong data-countdown-value>60</strong> ثانیه دیگر
+    </span>
+    <button class="button button--ghost auth-resend__button" type="button" data-resend-button disabled>
+      <span data-submit-label>ارسال دوباره کد</span>
+    </button>
+  </div>
+</form>

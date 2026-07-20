@@ -1,0 +1,21 @@
+{% load web_extras %}
+<section class="section section--stats">
+  <div class="container">
+    <div class="stats-grid">
+      {% for stat in site_statistics %}
+        <article class="stat-card">
+          <span class="stat-card__icon" aria-hidden="true">{{ stat.icon|default:"◌" }}</span>
+          <div class="stat-card__copy">
+            <strong class="stat-card__value">{{ stat.value|fa_digits }}{% if stat.suffix %}{{ stat.suffix }}{% endif %}</strong>
+            <span class="stat-card__label">{{ stat.label }}</span>
+          </div>
+        </article>
+      {% empty %}
+        <article class="stat-card"><strong class="stat-card__value">60K+</strong><span class="stat-card__label">سفارش موفق</span></article>
+        <article class="stat-card"><strong class="stat-card__value">99%</strong><span class="stat-card__label">رضایت مشتریان</span></article>
+        <article class="stat-card"><strong class="stat-card__value">24/7</strong><span class="stat-card__label">پشتیبانی آنلاین</span></article>
+        <article class="stat-card"><strong class="stat-card__value">10K+</strong><span class="stat-card__label">محصول فعال</span></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

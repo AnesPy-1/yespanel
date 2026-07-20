@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Product placeholder">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f7fb"/>
+      <stop offset="100%" stop-color="#ececf6"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7f5cff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="64" fill="url(#g1)"/>
+  <rect x="130" y="140" width="380" height="360" rx="48" fill="#fff" stroke="#e7e7f2"/>
+  <circle cx="320" cy="268" r="74" fill="url(#g2)" opacity=".95"/>
+  <path d="M286 275l58-31c6-3 13 2 11 9l-18 77c-2 7-11 10-16 4l-20-23-34 15c-5 2-9-4-6-8l25-40z" fill="#fff"/>
+  <text x="320" y="420" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="30" fill="#5b5b76">Product</text>
+</svg>

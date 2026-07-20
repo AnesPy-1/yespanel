@@ -1,0 +1,22 @@
+{% if offers %}
+  {% with offer=offers.0 %}
+    <section class="section">
+      <div class="container">
+        <article class="offer-banner" style="background: {{ offer.background_color|default:'#ffb224' }};">
+          <div class="offer-banner__content">
+            <h2>{{ offer.title }}</h2>
+            {% if offer.subtitle %}<p>{{ offer.subtitle }}</p>{% endif %}
+            {% if offer.button_text and offer.button_url %}
+              <a class="button button--light" href="{{ offer.button_url }}">{{ offer.button_text }}</a>
+            {% endif %}
+          </div>
+          {% if offer.banner_image %}
+            <img class="offer-banner__image" src="{{ offer.banner_image.url }}" alt="" loading="lazy" decoding="async">
+          {% else %}
+            <div class="offer-banner__image offer-banner__image--placeholder" aria-hidden="true"></div>
+          {% endif %}
+        </article>
+      </div>
+    </section>
+  {% endwith %}
+{% endif %}

@@ -1,0 +1,38 @@
+{% load static %}
+<section class="auth-card">
+  <div class="auth-card__header">
+    <a class="brand auth-card__brand" href="{% url 'web:home' %}" aria-label="{{ site_settings.site_name|default:'Yespanel' }}">
+      <span class="brand__mark">
+        {% if site_settings.logo %}
+          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="eager" decoding="async">
+        {% else %}
+          <img src="{% static 'icons/logo-mark.svg' %}" alt="{{ site_settings.site_name|default:'Yespanel' }}" loading="eager" decoding="async">
+        {% endif %}
+      </span>
+      <span class="brand__text">
+        <strong>{{ site_settings.site_name|default:'Yespanel' }}</strong>
+        {% if site_settings.site_tagline %}<small>{{ site_settings.site_tagline }}</small>{% endif %}
+      </span>
+    </a>
+    {% if badge_text %}
+      <span class="auth-card__badge">{{ badge_text }}</span>
+    {% endif %}
+  </div>
+
+  <div class="auth-card__intro">
+    <h1 class="auth-card__title">{{ title }}</h1>
+    {% if description %}<p class="auth-card__description">{{ description }}</p>{% endif %}
+  </div>
+
+  {% if messages %}
+    <div class="auth-card__messages" aria-live="polite">
+      {% for message in messages %}
+        <div class="auth-message auth-message--{{ message.tags|default:'info' }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if body_template %}
+    {% include body_template %}
+  {% endif %}
+</section>

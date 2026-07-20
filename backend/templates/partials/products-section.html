@@ -1,0 +1,14 @@
+<section class="section" id="{{ section_key|default:'products' }}">
+  <div class="container">
+    {% include "components/section-heading.html" with section_key=section_key eyebrow=eyebrow title=title description="محصولات منتخب و آماده خرید را یکجا ببینید." action_href="#footer" action_text="مشاهده همه" %}
+    <div class="product-grid">
+      {% for product in products %}
+        {% include "components/product-card.html" with product=product %}
+      {% empty %}
+        <div class="empty-state">
+          <p>هنوز محصولی برای نمایش وجود ندارد.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

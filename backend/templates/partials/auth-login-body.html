@@ -1,0 +1,38 @@
+<form class="auth-form" data-auth-login-form novalidate>
+  <div class="auth-field">
+    <label class="auth-field__label" for="login-phone">شماره موبایل</label>
+    <div class="auth-input-shell">
+      <span class="auth-input-shell__prefix">+98</span>
+      <input
+        id="login-phone"
+        class="auth-input auth-input--phone"
+        name="phone"
+        type="tel"
+        inputmode="numeric"
+        autocomplete="tel"
+        dir="ltr"
+        placeholder="09xxxxxxxxx"
+        value="{{ phone|default:'' }}"
+        aria-describedby="login-phone-help login-phone-error"
+        data-auth-phone
+      >
+    </div>
+    <p class="auth-field__help" id="login-phone-help">شماره موبایل ایرانی را بدون فاصله وارد کنید.</p>
+    <p class="auth-field__error" id="login-phone-error" data-field-error="phone" hidden></p>
+  </div>
+
+  <p class="auth-form__error" data-form-error hidden></p>
+
+  <button class="button button--primary button--block auth-submit" type="submit" data-submit-button>
+    <span data-submit-label>ارسال کد تایید</span>
+    <span class="auth-submit__spinner" aria-hidden="true"></span>
+  </button>
+
+  <p class="auth-form__meta">
+    با ادامه، شما
+    <a href="{{ terms_link|default:'/' }}">شرایط استفاده</a>
+    و
+    <a href="{{ support_link|default:'/' }}" target="_blank" rel="noopener">حریم خصوصی و پشتیبانی</a>
+    را می‌پذیرید.
+  </p>
+</form>
